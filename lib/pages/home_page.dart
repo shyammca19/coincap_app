@@ -36,7 +36,18 @@ class _HomePageState extends State<HomePage> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             mainAxisSize: MainAxisSize.max,
             crossAxisAlignment: CrossAxisAlignment.center,
-            children: [_selectedCoinDropdown(), _dataWidgets()],
+            children: [
+              Container(
+                padding: EdgeInsets.only(bottom: 10, left: 10, right: 10),
+                decoration: BoxDecoration(
+                  color: const Color.fromRGBO(83, 88, 206, 0.5),
+                  borderRadius: BorderRadius.circular(12),
+                  //border: Border.all(color: Colors.yellow, width: 1),
+                ),
+                child: _selectedCoinDropdown(),
+              ),
+              _dataWidgets(),
+            ],
           ),
         ),
       ),
@@ -68,7 +79,7 @@ class _HomePageState extends State<HomePage> {
           _selectedCoin = value;
         });
       },
-      dropdownColor: const Color.fromRGBO(83, 88, 206, 1.0),
+      dropdownColor: const Color.fromRGBO(83, 88, 206, 0.5),
       iconSize: 30,
       icon: const Icon(Icons.arrow_drop_down_sharp, color: Colors.white),
       underline: Container(),
@@ -95,7 +106,7 @@ class _HomePageState extends State<HomePage> {
                     context,
                     MaterialPageRoute(
                       builder: (BuildContext context) {
-                        return DetailsPage(rates: exchangeRates,);
+                        return DetailsPage(rates: exchangeRates);
                       },
                     ),
                   );
@@ -151,15 +162,27 @@ class _HomePageState extends State<HomePage> {
 
   Widget _descriptionCardWidget(String description) {
     return Container(
-      height: _deviceHeight! * 0.45,
+      height: _deviceHeight! * 0.55,
       width: _deviceWidth! * 0.90,
       margin: EdgeInsets.symmetric(vertical: _deviceHeight! * 0.05),
       padding: EdgeInsets.symmetric(
         vertical: _deviceHeight! * 0.01,
         horizontal: _deviceWidth! * 0.01,
       ),
-      color: const Color.fromRGBO(83, 88, 206, 0.5),
-      child: Text(description, style: const TextStyle(color: Colors.white)),
+      decoration: BoxDecoration(
+        color: const Color.fromRGBO(83, 88, 206, 0.5),
+        borderRadius: BorderRadius.circular(12),
+        //border: Border.all(color: Colors.yellow, width: 1),
+      ),
+      child: SingleChildScrollView(
+        child: Text(
+          description,
+          style: const TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ),
     );
   }
 }

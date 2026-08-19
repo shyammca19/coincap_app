@@ -17,13 +17,11 @@ void main() async {
 
 //get the file from the disk
 Future<void> loadConfig() async {
-  String _configContent = await rootBundle.loadString(
-    "assets/config/main.json",
-  );
-  Map _configData = jsonDecode(_configContent);
+  String configContent = await rootBundle.loadString("assets/config/main.json");
+  Map configData = jsonDecode(configContent);
   //print(_configData);
   GetIt.instance.registerSingleton<AppConfig>(
-    AppConfig(COIN_API_BASE_URL: _configData["COIN_API_BASE_URL"]),
+    AppConfig(COIN_API_BASE_URL: configData["COIN_API_BASE_URL"]),
   );
 }
 
@@ -39,8 +37,10 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'CoinCap',
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-        scaffoldBackgroundColor: const Color.fromRGBO(88, 60, 197, 1.0),
+        colorScheme: .fromSeed(
+          seedColor: const Color.fromRGBO(83, 88, 206, 0.5),
+        ),
+        scaffoldBackgroundColor: Colors.black87,
       ),
       home: HomePage(),
     );
